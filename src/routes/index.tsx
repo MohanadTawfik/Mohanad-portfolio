@@ -1,3 +1,4 @@
+import { MotionConfig } from "framer-motion";
 import { useEffect, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { I18nextProvider, useTranslation } from "react-i18next";
@@ -12,6 +13,7 @@ import { ProjectsSection } from "@/components/portfolio/ProjectsSection";
 import { GithubSection } from "@/components/portfolio/GithubSection";
 import { ContactSection } from "@/components/portfolio/ContactSection";
 import { Footer } from "@/components/portfolio/Footer";
+import { ScrollProgressBar } from "@/components/portfolio/ScrollProgressBar";
 
 const PERSON_JSON_LD = {
   "@context": "https://schema.org",
@@ -46,7 +48,8 @@ const PERSON_JSON_LD = {
         "FastAPI",
         "Flutter",
       ],
-      award: "2nd Place Winner — Front-end Web Hackathon 2 (National UI/UX Competition, Yemen, 2024)",
+      award:
+        "2nd Place Winner — Front-end Web Hackathon 2 (National UI/UX Competition, Yemen, 2024)",
     },
     {
       "@type": "ProfilePage",
@@ -127,6 +130,7 @@ function PortfolioContent() {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
+      <ScrollProgressBar />
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-primary-foreground"
@@ -154,7 +158,9 @@ function PortfolioContent() {
 function PortfolioRoute() {
   return (
     <I18nextProvider i18n={i18n}>
-      <PortfolioContent />
+      <MotionConfig reducedMotion="user">
+        <PortfolioContent />
+      </MotionConfig>
     </I18nextProvider>
   );
 }

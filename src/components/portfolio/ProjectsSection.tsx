@@ -1,6 +1,8 @@
+import { Button } from "@/components/ui/button";
 import { useState } from "react";
-import { motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { useTranslation } from "react-i18next";
+import { TiltCard3D } from "@/components/portfolio/TiltCard3D";
 import {
   ArrowUpRight,
   BrainCircuit,
@@ -24,10 +26,7 @@ const FILTERS: { value: FilterValue; labelKey: string }[] = [
   { value: "mobile", labelKey: "projects.filters.mobile" },
 ];
 
-const CATEGORY_META: Record<
-  ProjectCategory,
-  { banner: string; Icon: typeof BrainCircuit }
-> = {
+const CATEGORY_META: Record<ProjectCategory, { banner: string; Icon: typeof BrainCircuit }> = {
   ai: { banner: "project-banner-ai", Icon: BrainCircuit },
   erp: { banner: "project-banner-erp", Icon: Building2 },
   fullstack: { banner: "project-banner-fullstack", Icon: Layers },
@@ -42,29 +41,34 @@ function ProjectCard({ project, index }: { project: ProjectItem; index: number }
 
   return (
     <motion.article
+      layout="position"
       initial={{ opacity: 0, y: 16 }}
       whileInView={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, scale: 0.98 }}
       viewport={{ once: true, amount: 0.12 }}
-      transition={{ duration: 0.36, delay: Math.min(index * 0.05, 0.25) }}
+      transition={{ duration: 0.42, delay: Math.min(index * 0.04, 0.2), ease: [0.22, 1, 0.36, 1] }}
       className={
         isFeatured
-          ? "project-card project-card-hover flex flex-col overflow-hidden rounded-3xl border-primary/35 md:col-span-2"
-          : "project-card project-card-hover flex flex-col overflow-hidden rounded-3xl"
+          ? "md:col-span-2"
+          : ""
       }
     >
-      <div className={`${banner} bg-tech-grid relative border-b border-border px-5 py-4 sm:px-6`}>
+      <TiltCard3D maxTilt={isFeatured ? 2.2 : 3.2} className="h-full rounded-xl">
+        <div
+          className={
+            isFeatured
+              ? "project-card project-card-hover flex h-full flex-col overflow-hidden rounded-xl border-border-strong"
+              : "project-card project-card-hover flex h-full flex-col overflow-hidden rounded-xl"
+          }
+        >
+      <div className={`${banner} relative border-b border-border px-5 py-4 sm:px-6`}>
         <div className="flex flex-wrap items-center justify-between gap-2.5">
           <div className="flex flex-wrap items-center gap-2">
-            <span aria-hidden="true" className="hidden items-center gap-1.5 pe-1 sm:inline-flex">
-              <span className="h-2 w-2 rounded-full bg-border-strong" />
-              <span className="h-2 w-2 rounded-full bg-border" />
-              <span className="h-2 w-2 rounded-full bg-border" />
-            </span>
             <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl border border-border-strong bg-background/80 text-accent backdrop-blur-sm">
               <Icon className="h-4 w-4" aria-hidden="true" />
             </span>
             {isFeatured && (
-              <span className="inline-flex items-center gap-1 rounded-full border border-primary/35 bg-primary/15 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-accent">
+              <span className="inline-flex items-center gap-1 rounded-full border border-border-strong bg-primary/5 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-accent">
                 <Sparkles className="h-3 w-3" aria-hidden="true" />
                 {t("projects.status.featured")}
               </span>
@@ -72,7 +76,7 @@ function ProjectCard({ project, index }: { project: ProjectItem; index: number }
             <span
               className={
                 isOpenSource
-                  ? "inline-flex items-center gap-1.5 rounded-full border border-success/30 bg-success/10 px-2.5 py-0.5 font-mono text-[11px] font-medium text-success"
+                  ? "inline-flex items-center gap-1.5 rounded-full border border-border bg-glass px-2.5 py-0.5 font-mono text-[11px] font-medium text-muted-foreground"
                   : "inline-flex items-center gap-1.5 rounded-full border border-border bg-background/75 px-2.5 py-0.5 font-mono text-[11px] text-muted-foreground"
               }
             >
@@ -107,7 +111,7 @@ function ProjectCard({ project, index }: { project: ProjectItem; index: number }
         }
       >
         <div className={isFeatured ? "lg:col-span-7" : ""}>
-          <h3 className="text-xl font-bold tracking-tight text-foreground sm:text-[1.3rem]">
+          <h3 className="text-xl font-bold tracking-normal text-foreground sm:text-[1.3rem]">
             {t(project.titleKey)}
           </h3>
           <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground sm:text-[0.95rem]">
@@ -129,7 +133,7 @@ function ProjectCard({ project, index }: { project: ProjectItem; index: number }
         </div>
 
         {isFeatured && (
-          <div className="glass-panel rounded-2xl p-4 sm:p-5 lg:col-span-5">
+          <div className="border-t border-border pt-5 lg:col-span-5 lg:border-s lg:border-t-0 lg:ps-6 lg:pt-0">
             <ul className="space-y-2.5">
               {project.highlightKeys.map((hKey) => (
                 <li
@@ -205,6 +209,8 @@ function ProjectCard({ project, index }: { project: ProjectItem; index: number }
           </div>
         </div>
       </div>
+        </div>
+      </TiltCard3D>
     </motion.article>
   );
 }
@@ -224,9 +230,9 @@ export function ProjectsSection() {
       : PROJECT_ITEMS.filter((p) => p.category === value).length;
 
   return (
-    <section id="projects" className="border-b border-border bg-secondary/45 py-20 sm:py-28">
+    <section id="projects" className="border-b border-border bg-secondary/45 py-16 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+        <div className="flex flex-col items-start gap-6">
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -234,12 +240,8 @@ export function ProjectsSection() {
             transition={{ duration: 0.4 }}
             className="max-w-2xl"
           >
-            <p className="glass-panel inline-flex items-center rounded-full px-3 py-1 font-mono text-[11px] font-medium uppercase tracking-widest text-accent">
-              {t("projects.eyebrow")}
-            </p>
-            <h2 className="mt-4 text-3xl font-bold tracking-tight text-foreground sm:text-5xl">
-              {t("projects.heading")}
-            </h2>
+            <p className="section-label">{t("projects.eyebrow")}</p>
+            <h2 className="section-heading">{t("projects.heading")}</h2>
             <p className="mt-4 text-sm leading-relaxed text-muted-foreground sm:text-base">
               {t("projects.subtitle")}
             </p>
@@ -248,20 +250,21 @@ export function ProjectsSection() {
           <div
             role="group"
             aria-label={t("projects.eyebrow")}
-            className="glass-panel inline-flex flex-wrap gap-1.5 rounded-2xl p-1.5"
+            className="inline-flex flex-wrap gap-1 rounded-xl border border-border bg-glass p-1"
           >
             {FILTERS.map((filter) => {
               const isActive = activeFilter === filter.value;
               return (
-                <button
+                <Button
+                  variant="ghost"
                   key={filter.value}
                   type="button"
                   onClick={() => setActiveFilter(filter.value)}
                   aria-pressed={isActive}
                   className={
                     isActive
-                      ? "inline-flex h-9 items-center gap-2 rounded-xl bg-cta px-3.5 text-xs font-semibold text-cta-foreground transition-all"
-                      : "inline-flex h-9 items-center gap-2 rounded-xl px-3.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-glass-strong hover:text-foreground"
+                      ? "inline-flex h-11 items-center gap-2 rounded-lg bg-cta px-3.5 text-xs font-semibold text-cta-foreground transition-colors"
+                      : "inline-flex h-11 items-center gap-2 rounded-lg px-3.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-glass-strong hover:text-foreground"
                   }
                 >
                   <span>{t(filter.labelKey)}</span>
@@ -275,16 +278,18 @@ export function ProjectsSection() {
                   >
                     {getCount(filter.value)}
                   </span>
-                </button>
+                </Button>
               );
             })}
           </div>
         </div>
 
-        <div className="mt-10 grid gap-6 md:grid-cols-2">
-          {visibleProjects.map((project, idx) => (
-            <ProjectCard key={project.id} project={project} index={idx} />
-          ))}
+        <div className="mt-8 grid gap-4 md:grid-cols-2">
+          <AnimatePresence mode="popLayout">
+            {visibleProjects.map((project, idx) => (
+              <ProjectCard key={project.id} project={project} index={idx} />
+            ))}
+          </AnimatePresence>
         </div>
       </div>
     </section>

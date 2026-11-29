@@ -15,7 +15,7 @@ export function SkillsSection() {
   const { t } = useTranslation();
 
   return (
-    <section id="skills" className="border-b border-border bg-background py-20 sm:py-28">
+    <section id="skills" className="border-b border-border bg-background py-16 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
@@ -24,21 +24,22 @@ export function SkillsSection() {
           transition={{ duration: 0.4 }}
           className="max-w-2xl"
         >
-          <p className="glass-panel inline-flex items-center rounded-full px-3 py-1 font-mono text-[11px] font-medium uppercase tracking-widest text-accent">
-            {t("skills.eyebrow")}
-          </p>
-          <h2 className="mt-4 text-3xl font-bold tracking-tight text-foreground sm:text-5xl">
-            {t("skills.heading")}
-          </h2>
+          <p className="section-label">{t("skills.eyebrow")}</p>
+          <h2 className="section-heading">{t("skills.heading")}</h2>
           <p className="mt-4 text-sm leading-relaxed text-muted-foreground sm:text-base">
             {t("skills.subtitle")}
           </p>
         </motion.div>
 
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-6">
+        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
           {SKILL_CATEGORIES.map((category, idx) => {
             const Icon = CATEGORY_ICONS[category.id];
-            const spanClass = idx < 2 ? "lg:col-span-3" : "lg:col-span-2";
+            const spanClass =
+              idx < 2
+                ? "lg:col-span-3"
+                : idx === 4
+                  ? "sm:col-span-2 lg:col-span-2"
+                  : "lg:col-span-2";
             return (
               <motion.article
                 key={category.id}
@@ -46,7 +47,7 @@ export function SkillsSection() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.15 }}
                 transition={{ duration: 0.35, delay: idx * 0.05 }}
-                className={`bento-card bento-card-hover rounded-3xl p-6 sm:p-7 ${spanClass}`}
+                className={`bento-card bento-card-hover rounded-xl p-6 sm:p-7 ${spanClass}`}
               >
                 <div className="flex items-center gap-3">
                   <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-border-strong bg-glass text-accent">

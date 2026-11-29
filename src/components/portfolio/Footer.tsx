@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { useTranslation } from "react-i18next";
 import { ArrowUp, Github, Languages, Linkedin, Mail, MessageCircle } from "lucide-react";
 import { PROFILE, buildWhatsAppUrl } from "@/data/portfolio";
@@ -26,14 +27,14 @@ export function Footer({ lang, onToggleLang }: FooterProps) {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="WhatsApp"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-border bg-glass text-muted-foreground transition-colors hover:border-border-strong hover:text-foreground"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-border bg-glass text-muted-foreground transition-colors hover:border-border-strong hover:text-foreground"
           >
             <MessageCircle className="h-4 w-4" aria-hidden="true" />
           </a>
           <a
             href={`mailto:${PROFILE.email}`}
             aria-label="Email"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-border bg-glass text-muted-foreground transition-colors hover:border-border-strong hover:text-foreground"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-border bg-glass text-muted-foreground transition-colors hover:border-border-strong hover:text-foreground"
           >
             <Mail className="h-4 w-4" aria-hidden="true" />
           </a>
@@ -42,7 +43,7 @@ export function Footer({ lang, onToggleLang }: FooterProps) {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="LinkedIn"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-border bg-glass text-muted-foreground transition-colors hover:border-border-strong hover:text-foreground"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-border bg-glass text-muted-foreground transition-colors hover:border-border-strong hover:text-foreground"
           >
             <Linkedin className="h-4 w-4" aria-hidden="true" />
           </a>
@@ -51,25 +52,26 @@ export function Footer({ lang, onToggleLang }: FooterProps) {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="GitHub"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-border bg-glass text-muted-foreground transition-colors hover:border-border-strong hover:text-foreground"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-border bg-glass text-muted-foreground transition-colors hover:border-border-strong hover:text-foreground"
           >
             <Github className="h-4 w-4" aria-hidden="true" />
           </a>
 
-          <button
+          <Button
+            variant="ghost"
             type="button"
             onClick={onToggleLang}
             aria-label={t("a11y.switchLang")}
-            className="inline-flex h-9 items-center gap-1.5 rounded-full border border-border bg-glass px-3 text-xs font-medium text-foreground transition-colors hover:border-border-strong hover:bg-glass-strong"
+            className="inline-flex h-11 items-center gap-1.5 rounded-full border border-border bg-glass px-3 text-xs font-medium text-foreground transition-colors hover:border-border-strong hover:bg-glass-strong"
           >
             <Languages className="h-4 w-4 text-accent" aria-hidden="true" />
             <span>{t("nav.langToggle")}</span>
-          </button>
+          </Button>
 
           <a
             href="#hero"
             aria-label={t("footer.backToTop")}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-border bg-glass text-muted-foreground transition-colors hover:border-border-strong hover:text-foreground"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-border bg-glass text-muted-foreground transition-colors hover:border-border-strong hover:text-foreground"
           >
             <ArrowUp className="h-4 w-4" aria-hidden="true" />
           </a>

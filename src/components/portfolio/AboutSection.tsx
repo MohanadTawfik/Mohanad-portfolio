@@ -7,7 +7,7 @@ export function AboutSection() {
   const { t } = useTranslation();
 
   return (
-    <section id="about" className="border-b border-border bg-secondary/40 py-20 sm:py-28">
+    <section id="about" className="border-b border-border bg-secondary/40 py-16 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
@@ -16,22 +16,22 @@ export function AboutSection() {
           transition={{ duration: 0.4 }}
           className="max-w-3xl"
         >
-          <p className="glass-panel inline-flex items-center rounded-full px-3 py-1 font-mono text-[11px] font-medium uppercase tracking-widest text-accent">
-            {t("about.eyebrow")}
-          </p>
-          <h2 className="mt-4 text-3xl font-bold tracking-tight text-foreground sm:text-5xl">
-            {t("about.heading")}
-          </h2>
+          <p className="section-label">{t("about.eyebrow")}</p>
+          <h2 className="section-heading">{t("about.heading")}</h2>
         </motion.div>
 
-        <div className="mt-12 grid gap-5 lg:grid-cols-12">
-          <div className="bento-card bento-card-hover flex flex-col justify-between rounded-3xl p-6 sm:p-8 lg:col-span-7">
+        <div className="mt-10 grid gap-4 lg:grid-cols-12">
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.48, ease: [0.22, 1, 0.36, 1] }}
+            className="bento-card bento-card-hover flex flex-col justify-between rounded-xl p-6 sm:p-8 lg:col-span-7"
+          >
             <div>
-            <p className="text-base leading-relaxed text-foreground">
-              {t("about.summary")}
-            </p>
+              <p className="text-base leading-relaxed text-foreground">{t("about.summary")}</p>
               <div className="mt-7 border-t border-border pt-6">
-                <h3 className="font-mono text-xs font-semibold uppercase tracking-wider text-accent">
+                <h3 className="font-mono text-xs font-semibold uppercase tracking-normal text-accent">
                   {t("about.differentiatorTitle")}
                 </h3>
                 <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground sm:text-base">
@@ -48,43 +48,51 @@ export function AboutSection() {
                 {t("about.langEnglish")}
               </span>
             </div>
-          </div>
+          </motion.div>
 
-          <div className="flex flex-col gap-5 lg:col-span-5">
-            <div className="bento-card bento-card-hover rounded-3xl p-6 sm:p-7">
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.48, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+            className="flex flex-col gap-5 lg:col-span-5"
+          >
+            <div className="bento-card bento-card-hover rounded-xl p-6 sm:p-7">
               <div className="flex items-center gap-2.5 text-accent">
                 <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl border border-border bg-glass">
                   <GraduationCap className="h-4 w-4" aria-hidden="true" />
                 </span>
-                <span className="font-mono text-[11px] font-semibold uppercase tracking-wider">
+                <span className="font-mono text-[11px] font-semibold uppercase tracking-normal">
                   {t("about.educationLabel")}
                 </span>
               </div>
               <h3 className="mt-4 text-lg font-bold text-foreground">{t("about.degree")}</h3>
               <p className="mt-1 text-sm font-medium text-foreground/85">{t("about.university")}</p>
               <p className="mt-2 text-sm text-muted-foreground">{t("about.specialization")}</p>
-              <p className="mt-3 font-mono text-xs text-subtle-foreground">{t("about.eduPeriod")}</p>
+              <p className="mt-3 font-mono text-xs text-subtle-foreground">
+                {t("about.eduPeriod")}
+              </p>
             </div>
 
-            <div className="bento-card bento-card-hover rounded-3xl border-primary/30 p-6 sm:p-7">
+            <div className="bento-card bento-card-hover rounded-xl border-border p-6 sm:p-7">
               <div className="flex items-center gap-2.5 text-accent">
-                <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl border border-primary/30 bg-primary/12">
+                <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl border border-border bg-primary/5">
                   <Award className="h-4 w-4" aria-hidden="true" />
                 </span>
-                <span className="font-mono text-[11px] font-semibold uppercase tracking-wider">
+                <span className="font-mono text-[11px] font-semibold uppercase tracking-normal">
                   {t("about.awardLabel")}
                 </span>
               </div>
               <h3 className="mt-4 text-base font-bold text-foreground">{t("about.awardTitle")}</h3>
               <p className="mt-1.5 text-sm text-muted-foreground">{t("about.awardMeta")}</p>
             </div>
-          </div>
+          </motion.div>
         </div>
 
-        <div className="bento-card mt-5 rounded-3xl p-6 sm:p-7">
+        <div className="bento-card mt-5 rounded-xl p-6 sm:p-7">
           <div className="flex items-center gap-2.5 text-accent">
             <ShieldCheck className="h-4 w-4" aria-hidden="true" />
-            <h3 className="font-mono text-[11px] font-semibold uppercase tracking-wider">
+            <h3 className="font-mono text-[11px] font-semibold uppercase tracking-normal">
               {t("about.certsLabel")}
             </h3>
           </div>
@@ -92,7 +100,7 @@ export function AboutSection() {
             {CERTIFICATIONS.map((cert) => (
               <li
                 key={cert.titleKey}
-                className="flex items-baseline justify-between gap-3 rounded-xl border border-border bg-background/70 px-4 py-3 text-sm"
+                className="flex items-baseline justify-between gap-3 border-b border-border px-0 py-3 text-sm"
               >
                 <span className="text-foreground/90">{t(cert.titleKey)}</span>
                 <span className="shrink-0 font-mono text-xs text-subtle-foreground">

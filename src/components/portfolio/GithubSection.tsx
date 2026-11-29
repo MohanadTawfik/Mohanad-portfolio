@@ -122,7 +122,7 @@ export function GithubSection() {
   }, []);
 
   return (
-    <section id="github" className="border-b border-border bg-background py-20 sm:py-28">
+    <section id="github" className="border-b border-border bg-background py-16 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <motion.div
@@ -132,12 +132,8 @@ export function GithubSection() {
             transition={{ duration: 0.4 }}
             className="max-w-2xl"
           >
-            <p className="glass-panel inline-flex items-center rounded-full px-3 py-1 font-mono text-[11px] font-medium uppercase tracking-widest text-accent">
-              {t("github.eyebrow")}
-            </p>
-            <h2 className="mt-4 text-3xl font-bold tracking-tight text-foreground sm:text-5xl">
-              {t("github.heading")}
-            </h2>
+            <p className="section-label">{t("github.eyebrow")}</p>
+            <h2 className="section-heading">{t("github.heading")}</h2>
             <p className="mt-4 text-sm text-muted-foreground sm:text-base">
               {t("github.subtitle")}
             </p>
@@ -156,9 +152,9 @@ export function GithubSection() {
         </div>
 
         {/* Public Contribution Graph + Profile Stats */}
-        <div className="bento-card mt-10 rounded-3xl p-5 sm:p-7">
+        <div className="bento-card mt-10 rounded-xl p-5 sm:p-7">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <h3 className="font-mono text-xs font-semibold uppercase tracking-wider text-accent">
+            <h3 className="font-mono text-xs font-semibold uppercase tracking-normal text-accent">
               {t("github.contributionTitle")}
             </h3>
             <div className="flex flex-wrap items-center gap-2">
@@ -174,7 +170,7 @@ export function GithubSection() {
               )}
             </div>
           </div>
-          <div className="mt-4 overflow-x-auto rounded-2xl border border-border bg-background/80 p-4">
+          <div className="mt-4 overflow-x-auto p-1 sm:p-3">
             <img
               src={`https://ghchart.rshah.org/a970ff/${PROFILE.githubUsername}`}
               alt={t("github.contributionAlt")}
@@ -205,9 +201,9 @@ export function GithubSection() {
                     target="_blank"
                     rel="noopener noreferrer"
                     dir="ltr"
-                    className="inline-flex items-center gap-1.5 font-mono text-sm font-semibold text-accent hover:underline"
+                    className="inline-flex items-center min-w-0 gap-1.5 font-mono text-sm font-semibold text-foreground hover:underline"
                   >
-                    <span>{repo.name}</span>
+                    <span className="break-all">{repo.name}</span>
                     <ArrowUpRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                   </a>
                   {repo.homepage && (
@@ -215,7 +211,7 @@ export function GithubSection() {
                       href={repo.homepage}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 rounded-full border border-success/35 bg-success/12 px-2 py-0.5 font-mono text-[10px] font-semibold text-success transition-colors hover:bg-success/20"
+                      className="inline-flex items-center gap-1 rounded-full border border-border bg-glass px-2 py-0.5 font-mono text-[10px] font-semibold text-muted-foreground transition-colors hover:bg-glass-strong"
                     >
                       <Globe className="h-2.5 w-2.5" aria-hidden="true" />
                       {t("github.liveLabel")}

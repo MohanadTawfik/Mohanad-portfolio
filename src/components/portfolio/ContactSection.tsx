@@ -1,7 +1,17 @@
+import { Button } from "@/components/ui/button";
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { useTranslation } from "react-i18next";
-import { ArrowUpRight, Check, Clock, Copy, Github, Linkedin, Mail, MessageCircle } from "lucide-react";
+import {
+  ArrowUpRight,
+  Check,
+  Clock,
+  Copy,
+  Github,
+  Linkedin,
+  Mail,
+  MessageCircle,
+} from "lucide-react";
 import { PROFILE, buildWhatsAppUrl } from "@/data/portfolio";
 import type { AppLanguage } from "@/i18n/config";
 
@@ -45,34 +55,30 @@ export function ContactSection({ lang }: ContactSectionProps) {
   }
 
   return (
-    <section id="contact" className="relative overflow-hidden bg-royal-radial py-20 sm:py-28">
+    <section id="contact" className="relative overflow-hidden bg-royal-radial py-16 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.4 }}
-          className="glass-panel rounded-[2rem] p-6 sm:p-12"
+          className=""
         >
           <div className="max-w-2xl">
-            <p className="glass-panel inline-flex items-center rounded-full px-3 py-1 font-mono text-[11px] font-medium uppercase tracking-widest text-accent">
-              {t("contact.eyebrow")}
-            </p>
-            <h2 className="mt-4 text-3xl font-bold tracking-tight text-foreground sm:text-5xl">
-              {t("contact.heading")}
-            </h2>
+            <p className="section-label">{t("contact.eyebrow")}</p>
+            <h2 className="section-heading">{t("contact.heading")}</h2>
             <p className="mt-4 text-sm leading-relaxed text-muted-foreground sm:text-base">
               {t("contact.subtitle")}
             </p>
           </div>
 
-          <div className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-10 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
             {/* Prominent WhatsApp Direct CTA */}
             <a
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex flex-col justify-between rounded-2xl bg-cta px-6 py-5 text-cta-foreground transition-transform hover:-translate-y-1 md:col-span-2 lg:col-span-1"
+              className="flex flex-col justify-between rounded-xl bg-cta px-6 py-5 text-cta-foreground transition-transform hover:-translate-y-0.5 "
             >
               <div className="flex items-center justify-between">
                 <MessageCircle className="h-5 w-5" aria-hidden="true" />
@@ -85,26 +91,25 @@ export function ContactSection({ lang }: ContactSectionProps) {
                   <span>{t("contact.whatsappCta")}</span>
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </p>
-                <p className="mt-1 text-xs font-medium opacity-75">
-                  {t("contact.whatsappSub")}
-                </p>
+                <p className="mt-1 text-xs font-medium opacity-75">{t("contact.whatsappSub")}</p>
               </div>
             </a>
 
             {/* Email Card with one-click copy */}
-            <div className="bento-card bento-card-hover flex flex-col justify-between rounded-2xl p-6">
+            <div className="bento-card bento-card-hover flex flex-col justify-between rounded-xl p-6">
               <div className="flex items-center justify-between">
                 <Mail className="h-5 w-5 text-accent" aria-hidden="true" />
-                <button
+                <Button
+                  variant="ghost"
                   type="button"
                   onClick={handleCopyEmail}
                   aria-label={t("a11y.copyEmail")}
-                  className="inline-flex h-8 items-center gap-1.5 rounded-full border border-border bg-glass px-3 text-xs font-medium text-foreground transition-colors hover:border-border-strong hover:bg-glass-strong"
+                  className="inline-flex h-11 items-center gap-1.5 rounded-full border border-border bg-glass px-3 text-xs font-medium text-foreground transition-colors hover:border-border-strong hover:bg-glass-strong"
                 >
                   {copied ? (
                     <>
                       <Check className="h-3.5 w-3.5 text-success" aria-hidden="true" />
-                      <span>{t("contact.copied")}</span>
+                      <span role="status">{t("contact.copied")}</span>
                     </>
                   ) : (
                     <>
@@ -112,16 +117,16 @@ export function ContactSection({ lang }: ContactSectionProps) {
                       <span>{t("contact.copyAction")}</span>
                     </>
                   )}
-                </button>
+                </Button>
               </div>
               <div className="mt-6">
-                <p className="font-mono text-[11px] font-medium uppercase tracking-wider text-subtle-foreground">
+                <p className="font-mono text-[11px] font-medium uppercase tracking-normal text-subtle-foreground">
                   {t("contact.emailLabel")}
                 </p>
                 <a
                   href={`mailto:${PROFILE.email}`}
                   dir="ltr"
-                  className="mt-1.5 block break-all font-mono text-xs font-semibold text-foreground hover:text-accent"
+                  className="mt-1.5 block break-all break-words font-mono text-xs font-semibold text-foreground hover:text-accent"
                 >
                   {PROFILE.email}
                 </a>
@@ -133,17 +138,20 @@ export function ContactSection({ lang }: ContactSectionProps) {
               href={PROFILE.linkedinUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="bento-card bento-card-hover flex flex-col justify-between rounded-2xl p-6"
+              className="bento-card bento-card-hover flex flex-col justify-between rounded-xl p-6"
             >
               <div className="flex items-center justify-between">
                 <Linkedin className="h-5 w-5 text-accent" aria-hidden="true" />
                 <ArrowUpRight className="h-4 w-4 text-muted-foreground" aria-hidden="true" />
               </div>
               <div className="mt-6">
-                <p className="font-mono text-[11px] font-medium uppercase tracking-wider text-subtle-foreground">
+                <p className="font-mono text-[11px] font-medium uppercase tracking-normal text-subtle-foreground">
                   {t("contact.linkedinLabel")}
                 </p>
-                <p dir="ltr" className="mt-1.5 font-mono text-xs font-semibold text-foreground">
+                <p
+                  dir="ltr"
+                  className="mt-1.5 break-words font-mono text-xs font-semibold text-foreground"
+                >
                   {PROFILE.linkedinDisplay}
                 </p>
               </div>
@@ -154,17 +162,20 @@ export function ContactSection({ lang }: ContactSectionProps) {
               href={PROFILE.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="bento-card bento-card-hover flex flex-col justify-between rounded-2xl p-6"
+              className="bento-card bento-card-hover flex flex-col justify-between rounded-xl p-6"
             >
               <div className="flex items-center justify-between">
                 <Github className="h-5 w-5 text-accent" aria-hidden="true" />
                 <ArrowUpRight className="h-4 w-4 text-muted-foreground" aria-hidden="true" />
               </div>
               <div className="mt-6">
-                <p className="font-mono text-[11px] font-medium uppercase tracking-wider text-subtle-foreground">
+                <p className="font-mono text-[11px] font-medium uppercase tracking-normal text-subtle-foreground">
                   GitHub
                 </p>
-                <p dir="ltr" className="mt-1.5 font-mono text-xs font-semibold text-foreground">
+                <p
+                  dir="ltr"
+                  className="mt-1.5 break-words font-mono text-xs font-semibold text-foreground"
+                >
                   @{PROFILE.githubUsername}
                 </p>
               </div>
