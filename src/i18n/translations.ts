@@ -70,8 +70,7 @@ export const translations = {
       skills: {
         eyebrow: "Technical Stack",
         heading: "Engineered across the full stack.",
-        subtitle:
-          "Focused on maintainable systems, clean APIs, and applied AI automation.",
+        subtitle: "Focused on maintainable systems, clean APIs, and applied AI automation.",
         categories: {
           frontend: "Frontend & Mobile",
           backend: "Backend & APIs",

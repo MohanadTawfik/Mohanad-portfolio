@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { useTranslation } from "react-i18next";
 import { ArrowDownRight, Briefcase, MapPin, MessageCircle } from "lucide-react";
-import mohanadPhoto from "@/assets/mohanad.webp.asset.json";
+import mohanadPhoto from "@/assets/mohanad.webp";
 import { Button } from "@/components/ui/button";
 import { STATS, buildWhatsAppUrl } from "@/data/portfolio";
 import type { AppLanguage } from "@/i18n/config";
@@ -91,7 +91,7 @@ export function HeroSection({ lang }: HeroSectionProps) {
                 <div className="card-surface shadow-royal-glow relative overflow-hidden rounded-xl p-1.5">
                   <div className="relative aspect-[4/5] overflow-hidden rounded-lg bg-surface">
                     <img
-                      src={mohanadPhoto.url}
+                      src={mohanadPhoto}
                       alt={t("hero.photoAlt")}
                       width={320}
                       height={400}
